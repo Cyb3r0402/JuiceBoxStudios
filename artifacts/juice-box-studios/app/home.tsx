@@ -4,19 +4,18 @@ import React, { useRef } from "react";
 import { motion, useScroll, useTransform, type Variants } from "framer-motion";
 import { ArrowRight, Sword, Scroll, Flame, Star, Sparkles, Crown } from "lucide-react";
 import GameManager, { type Game } from "@/components/game-manager";
-import logoPath from "@/assets/images/juice-box-logo.png";
-import heroBg from "@/assets/images/hero-bg.png";
-import game1 from "@/assets/images/game-1.png";
-import game2 from "@/assets/images/game-2.png";
-import game3 from "@/assets/images/game-3.png";
-import studioBg from "@/assets/images/studio.png";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
+// Files in public/images. A plain <img> needs a URL string; importing a PNG in Next.js gives an object.
+const logoPath = "/images/juice-box-logo.png";
+const heroBg = "/images/hero-bg.png";
+const studioBg = "/images/studio.png";
+
 const defaultGames: Game[] = [
-  { id: "crown-of-ash", title: "Crown of Ash", status: "Now Forging", description: "A brutal action RPG where a fallen knight battles through a crumbling empire. Master heavy combat, gather the ashes of fallen lords, and reclaim your lost humanity in a dying world.", image: game1, videoUrl: "", accent: "primary", cta: "Enter the Citadel" },
-  { id: "verdant-covenant", title: "Verdant Covenant", status: "The Seed is Planted", description: "A lush open-world adventure set in an ancient, living forest. Walk the path of the Druid, commune with nature spirits, solve environmental mysteries, and heal the blight that corrupts the deep woods.", image: game2, videoUrl: "", accent: "secondary", cta: "Pledge to the Grove" },
-  { id: "hollow-throne", title: "The Hollow Throne", status: "Prophecies Spoken", description: "A gothic strategy game where you must rebuild a shattered kingdom from absolute ruin. Command skeleton legions, manage dark resources, and defend your obsidian throne against encroaching holy orders.", image: game3, videoUrl: "", accent: "accent", cta: "Summon the Council" },
+  { id: "crown-of-ash", title: "Crown of Ash", status: "Now Forging", description: "A brutal action RPG where a fallen knight battles through a crumbling empire. Master heavy combat, gather the ashes of fallen lords, and reclaim your lost humanity in a dying world.", image: "/images/game-1.png", videoUrl: "", accent: "primary", cta: "Enter the Citadel" },
+  { id: "verdant-covenant", title: "Verdant Covenant", status: "The Seed is Planted", description: "A lush open-world adventure set in an ancient, living forest. Walk the path of the Druid, commune with nature spirits, solve environmental mysteries, and heal the blight that corrupts the deep woods.", image: "/images/game-2.png", videoUrl: "", accent: "secondary", cta: "Pledge to the Grove" },
+  { id: "hollow-throne", title: "The Hollow Throne", status: "Prophecies Spoken", description: "A gothic strategy game where you must rebuild a shattered kingdom from absolute ruin. Command skeleton legions, manage dark resources, and defend your obsidian throne against encroaching holy orders.", image: "/images/game-3.png", videoUrl: "", accent: "accent", cta: "Summon the Council" },
 ];
 
 const fadeUp: Variants = {
