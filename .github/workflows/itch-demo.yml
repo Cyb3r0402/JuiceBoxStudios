@@ -1,0 +1,57 @@
+name: Publish demo to itch.io
+
+# Copies the files on the "demo" release to itch.io. Files that have not changed are skipped.
+# Needs the repository secret BUTLER_API_KEY and the repository variable ITCH_PROJECT,
+# for example "juiceboxstudios/ember-to-orbit". Does nothing until both are set.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 6 * * *"
+
+permissions:
+  contents: read
+
+concurrency: itch-demo
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+      ITCH_PROJECT: ${{ vars.ITCH_PROJECT }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Push the demo files
+        shell: bash
+        run: |
+          if [[ -z "$BUTLER_API_KEY" || -z "$ITCH_PROJECT" ]]; then
+            echo "::notice::Set the BUTLER_API_KEY secret and the ITCH_PROJECT variable to turn on itch.io uploads."
+            exit 0
+          fi
+          assets=$(gh api "repos/$GH_REPO/releases" --paginate --jq '.[] | select(.tag_name == "demo" and (.draft | not)) | .assets[].name')
+
+          curl -fsSL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip -d butler
+          chmod +x butler/butler
+
+          push() {
+            local file=$1 channel=$2
+            if ! grep -qxF "$file" <<<"$assets"; then
+              echo "$file is not on the demo release yet, skipping $channel."
+              return
+            fi
+            mkdir -p "download/$channel" "build/$channel"
+            gh release download demo --pattern "$file" --dir "download/$channel"
+            case "$file" in
+              *.tar.gz) tar -xzf "download/$channel/$file" -C "build/$channel" ;;
+              # butler unpacks a lone zip itself and keeps the Mac app's permissions.
+              *) mv "download/$channel/$file" "build/$channel/" ;;
+            esac
+            butler/butler push --if-changed "build/$channel" "$ITCH_PROJECT:$channel"
+          }
+
+          push ember-to-orbit-demo-setup.exe windows
+          push ember-to-orbit-demo-linux.tar.gz linux
+          push ember-to-orbit-demo-mac.zip mac
