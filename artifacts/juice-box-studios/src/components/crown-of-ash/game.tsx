@@ -293,5 +293,5 @@ function Controls({ touch }: { touch: boolean }) {
 }
 
 function Leave() {
-  return <Link href="/#realms" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-foreground/75 hover:text-foreground"><ArrowLeft className="size-4" /> Back to the realms</Link>;
+  return <Link href="/#games" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-foreground/75 hover:text-foreground"><ArrowLeft className="size-4" /> Back to the studio</Link>;
 }

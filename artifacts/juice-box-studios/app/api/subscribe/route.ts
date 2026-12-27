@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { emailSchema } from "@/lib/email";
-import { addSubscriber } from "@/lib/subscribers";
+import { addSubscriber, cleanSource } from "@/lib/subscribers";
 
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
@@ -10,7 +10,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    await addSubscriber(email.data);
+    await addSubscriber(email.data, cleanSource(body?.source));
   } catch (error) {
     console.error("Could not save subscriber", error);
     return NextResponse.json(

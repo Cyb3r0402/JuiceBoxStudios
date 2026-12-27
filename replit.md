@@ -51,6 +51,13 @@ _Describe the high-level user-facing capabilities of this app once they exist._
 
 _Populate as you build — explicit user instructions worth remembering across sessions._
 
+## Website (artifacts/juice-box-studios)
+
+- Contact address and social links: `src/lib/site.ts`. A link with an empty `url` stays hidden.
+- Games with a game link show as playable on the homepage. Games without one show under "On the drawing board".
+- Tag ad links with `?utm_source=reddit&utm_campaign=launch`. The tags are saved with each signup; the list downloads from `/admin`.
+- Say only what is true of the games today, and label art that is not gameplay.
+
 ## Gotchas
 
 _Populate as you build — sharp edges, "always run X before Y" rules._

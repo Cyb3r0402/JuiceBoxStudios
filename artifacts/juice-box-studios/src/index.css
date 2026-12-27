@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -32,8 +31,20 @@
   --color-accent-foreground: hsl(var(--accent-foreground));
   --color-accent-border: var(--accent-border);
 
-  --font-sans: 'Lora', serif;
-  --font-mono: 'Cinzel Decorative', serif;
+  --font-sans: var(--font-lora), serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --font-title: var(--font-lilita), sans-serif;
+  --font-body: var(--font-figtree), sans-serif;
+
+  /* The bright studio pages, from the beach at the top to space at the bottom. */
+  --color-ink: #0b2545;
+  --color-foam: #fffbef;
+  --color-sand: #ffe2a6;
+  --color-sun: #ffc93c;
+  --color-ember: #ff5a36;
+  --color-lagoon: #0a7f97;
+  --color-deep: #0a3f7d;
+  --color-space: #0c0f33;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -133,34 +144,27 @@
   color: hsl(var(--foreground));
 }
 
-.scanline {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  pointer-events: none;
-  z-index: 50;
-  background-image: radial-gradient(circle at center, white 1px, transparent 1px);
-  background-size: 150px 150px;
-  background-position: 0 0;
-  opacity: 0.05;
-  animation: sparkles 10s linear infinite;
-}
-
-@keyframes sparkles {
-  0% { background-position: 0 0; }
-  100% { background-position: 150px 150px; }
-}
-
-.grid-bg {
-  background-color: transparent;
-  background-image: 
-    radial-gradient(hsl(var(--primary) / 0.15) 2px, transparent 2px),
-    radial-gradient(hsl(var(--primary) / 0.15) 2px, transparent 2px);
-  background-size: 60px 60px;
-  background-position: 0 0, 30px 30px;
-  mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
-}
-
 .cinzel {
-  font-family: 'Cinzel Decorative', serif;
+  font-family: var(--font-cinzel), serif;
+}
+
+/* Homepage scene */
+@keyframes flame { 50% { transform: scale(0.94, 1.08) skewX(2deg); } }
+@keyframes ember-rise { from { transform: translateY(0); opacity: 0.95; } to { transform: translate(14px, -150px); opacity: 0; } }
+@keyframes swell { 50% { transform: translateX(26px); } }
+@keyframes sway { 50% { transform: rotate(1.6deg); } }
+@keyframes drift { 50% { transform: translateX(34px); } }
+
+.scene-flame { transform-origin: 50% 100%; transform-box: fill-box; animation: flame 0.9s ease-in-out infinite; }
+.scene-ember { animation: ember-rise 3.6s linear infinite; }
+.scene-swell { animation: swell 7s ease-in-out infinite; }
+.scene-palm { transform-origin: 50% 100%; transform-box: fill-box; animation: sway 6s ease-in-out infinite; }
+.scene-cloud { animation: drift 38s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="scene-"] { animation: none; }
 }

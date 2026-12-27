@@ -1,14 +1,25 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { track } from "@vercel/analytics";
 import { emailSchema } from "@/lib/email";
 
 type Status = { type: "idle" | "saving" } | { type: "success" | "error"; message: string };
 
 const saveError = "We couldn't save your email. Please try again in a moment.";
+
+/** Which ad or link brought this visitor: the link's utm tags, or else the site they came from. */
+function visitSource() {
+  const params = new URLSearchParams(window.location.search);
+  const tags = ["utm_source", "utm_campaign", "utm_content"].map((name) => params.get(name)).filter(Boolean);
+  if (tags.length) return tags.join("/");
+  try {
+    const { host } = new URL(document.referrer);
+    return host === window.location.host ? "" : host;
+  } catch {
+    return "";
+  }
+}
 
 export default function NewsletterForm() {
   const [email, setEmail] = useState("");
@@ -30,15 +41,16 @@ export default function NewsletterForm() {
       const response = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: parsed.data }),
+        body: JSON.stringify({ email: parsed.data, source: visitSource() }),
       });
       if (!response.ok) {
         const body = await response.json().catch(() => null);
         setStatus({ type: "error", message: body?.error ?? saveError });
         return;
       }
+      track("Email signup");
       setEmail("");
-      setStatus({ type: "success", message: "You're on the list. Thanks for joining the order!" });
+      setStatus({ type: "success", message: "You're on the list. We'll write when there is something to play." });
     } catch {
       setStatus({ type: "error", message: saveError });
     }
@@ -46,29 +58,29 @@ export default function NewsletterForm() {
 
   return (
     <>
-      <form className="flex flex-col sm:flex-row gap-4" onSubmit={submit} noValidate>
-        <Input
+      <form className="flex flex-col gap-3 sm:flex-row" onSubmit={submit} noValidate>
+        <input
           type="email"
           name="email"
           autoComplete="email"
           aria-label="Email address"
           aria-invalid={status.type === "error"}
           aria-describedby="newsletter-status"
-          placeholder="ENTER YOUR SIGIL (EMAIL)"
+          placeholder="you@example.com"
           value={email}
           onChange={(event) => {
             setEmail(event.target.value);
             if (!saving) setStatus({ type: "idle" });
           }}
-          className="h-14 bg-black/60 border-white/20 font-sans text-lg rounded-sm focus-visible:ring-primary"
+          className="min-h-14 min-w-0 flex-1 rounded-full bg-foam px-6 text-lg text-ink placeholder:text-ink/60"
         />
-        <Button type="submit" disabled={saving} className="h-14 px-8 bg-primary text-white font-bold text-lg rounded-sm uppercase hover:bg-primary/80 shrink-0 cinzel tracking-widest">
-          {saving ? "Swearing..." : "Swear Oath"} <ArrowRight className="ml-2 w-5 h-5" />
-        </Button>
+        <button type="submit" disabled={saving} className="min-h-14 rounded-full bg-ember px-8 text-lg font-bold text-ink transition-transform hover:scale-[1.03] disabled:opacity-70">
+          {saving ? "Saving..." : "Sign me up"}
+        </button>
       </form>
-      <div id="newsletter-status" aria-live="polite" className="mt-4 min-h-6 font-sans font-bold">
-        {status.type === "success" && <p className="text-green-400">{status.message}</p>}
-        {status.type === "error" && <p className="text-red-400">{status.message}</p>}
+      <div id="newsletter-status" aria-live="polite" className="mt-4 min-h-6 font-bold">
+        {status.type === "success" && <p className="text-[#8ff0b4]">{status.message}</p>}
+        {status.type === "error" && <p className="text-[#ffb3a1]">{status.message}</p>}
       </div>
     </>
   );
