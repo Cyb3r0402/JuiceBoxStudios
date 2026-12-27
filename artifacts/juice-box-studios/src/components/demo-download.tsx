@@ -1,6 +1,6 @@
 import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import type { Demo } from "@/lib/demo";
+import { ITCH_URL, type Demo } from "@/lib/demo";
 import { fileDetails } from "@/lib/file-details";
 
 export default function DemoDownload({ demos }: { demos: Demo[] }) {
@@ -28,6 +28,9 @@ export default function DemoDownload({ demos }: { demos: Demo[] }) {
             <Button asChild size="lg" variant="outline" className="cinzel h-14 px-8 text-base font-bold uppercase tracking-wider">
               <a href="#join">Tell me when it&apos;s ready</a>
             </Button>
+          )}
+          {ITCH_URL && (
+            <a href={ITCH_URL} target="_blank" rel="noreferrer" className="font-bold text-accent underline underline-offset-4 hover:text-accent/80">Also on itch.io</a>
           )}
         </div>
       </div>

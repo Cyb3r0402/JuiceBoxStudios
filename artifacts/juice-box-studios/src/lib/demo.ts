@@ -3,6 +3,9 @@ export type Demo = { platform: string; kind: string; url: string; bytes: number;
 /** Replacing a file on the "demo" GitHub release publishes a new demo. The site needs no change. */
 const RELEASE_URL = "https://github.com/Cyb3r0402/JuiceBoxStudios/releases/download/demo";
 
+/** The demo's itch.io page, for example "https://name.itch.io/ember-to-orbit". The site shows no link while this is empty. */
+export const ITCH_URL: string = "";
+
 const FILES = [
   { platform: "Windows", kind: "Installer", name: "ember-to-orbit-demo-setup.exe" },
   { platform: "Mac", kind: "Zip file", name: "ember-to-orbit-demo-mac.zip" },
