@@ -32,7 +32,8 @@ const staggerContainer: Variants = {
   }
 };
 
-const discordInviteUrl = "https://discord.gg/hHdfWYGKW";
+// Use an invite set to never expire. While this is empty, the Discord links are hidden.
+const discordInviteUrl = "";
 
 // Only links with a url are shown in the footer. Fill one in to make it appear.
 const socialLinks = [
@@ -221,11 +222,17 @@ export default function Home() {
             </p>
             <NewsletterForm />
             <p className="mt-6 text-sm text-muted-foreground font-sans">
-              Prefer the tavern fire?{" "}
-              <a href={discordInviteUrl} target="_blank" rel="noreferrer" className="font-bold text-primary hover:text-primary/80 transition-colors">
-                Join the Discord
-              </a>{" "}
-              or send a scroll to{" "}
+              {discordInviteUrl ? (
+                <>
+                  Prefer the tavern fire?{" "}
+                  <a href={discordInviteUrl} target="_blank" rel="noreferrer" className="font-bold text-primary hover:text-primary/80 transition-colors">
+                    Join the Discord
+                  </a>{" "}
+                  or send a scroll to{" "}
+                </>
+              ) : (
+                <>Questions? Send a scroll to{" "}</>
+              )}
               <a href={`mailto:${contactEmail}`} className="font-bold text-primary hover:text-primary/80 transition-colors">
                 {contactEmail}
               </a>
