@@ -1,65 +1,59 @@
 import { NextResponse } from "next/server";
-import { headers } from "next/headers";
-import { auth } from "@/lib/auth";
+import { isOwner } from "@/lib/auth";
 import { query } from "@/lib/db";
+import { defaultGames, safeImage, safeLink, type Game } from "@/lib/games";
 
-const ADMIN_EMAIL = "kalebmay18@gmail.com";
+export const dynamic = "force-dynamic";
 
-async function isAdmin() {
-  const session = await auth.api.getSession({ headers: await headers() });
-  return session?.user?.email?.toLowerCase() === ADMIN_EMAIL;
-}
+const tableMissing = (error: unknown) => (error as { code?: string })?.code === "42P01";
 
-const cleanUrl = (value: unknown) => {
-  if (typeof value !== "string" || !value.trim()) return null;
+async function isSetUp() {
   try {
-    const url = new URL(value.trim());
-    return ["http:", "https:"].includes(url.protocol) ? url.toString() : null;
-  } catch {
-    return null;
+    return (await query("SELECT 1 FROM studio_user LIMIT 1")).length > 0;
+  } catch (error) {
+    if (tableMissing(error)) return false;
+    throw error;
   }
-};
+}
 
 export async function GET() {
-  const rows = await query("SELECT id, title, status, description, image, video_url AS \"videoUrl\", game_url AS \"gameUrl\", accent, cta FROM games ORDER BY sort_order, updated_at");
-  return NextResponse.json(rows);
-}
-
-export async function PUT(request: Request) {
-  if (!(await isAdmin())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const games = await request.json();
-  if (!Array.isArray(games)) return NextResponse.json({ error: "Invalid games" }, { status: 400 });
-
-  await query("DELETE FROM games");
-  for (const [index, game] of games.entries()) {
-    await query(
-      "INSERT INTO games (id,title,status,description,image,video_url,game_url,accent,cta,sort_order) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)",
-      [game.id, String(game.title ?? "").trim(), String(game.status ?? "Now Forging"), String(game.description ?? ""), typeof game.image === "string" ? game.image : null, cleanUrl(game.videoUrl), cleanUrl(game.gameUrl), String(game.accent ?? "primary"), String(game.cta ?? "Enter the Realm"), index],
+  if (!process.env.DATABASE_URL) return NextResponse.json(defaultGames);
+  try {
+    // game_url is read through to_jsonb because tables made before setup may not have that column.
+    const rows = await query<Game>(
+      `SELECT id, title, status, description, COALESCE(image, '') AS image, COALESCE(video_url, '') AS "videoUrl",
+              to_jsonb(games)->>'game_url' AS "gameUrl", accent, cta
+       FROM games ORDER BY sort_order, updated_at`,
     );
+    if (!rows.length && !(await isSetUp())) return NextResponse.json(defaultGames);
+    // A link that was never set uses the default. One the owner cleared is "" and stays empty.
+    return NextResponse.json(rows.map((row) => ({ ...row, gameUrl: row.gameUrl ?? defaultGames.find((game) => game.id === row.id)?.gameUrl ?? "" })));
+  } catch (error) {
+    if (tableMissing(error)) return NextResponse.json(defaultGames);
+    console.error("Could not load games", error);
+    return NextResponse.json({ error: "Could not load games." }, { status: 503 });
   }
-  return NextResponse.json({ ok: true });
 }
 
-export async function DELETE() {
-  if (!(await isAdmin())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const result = await query<{ id: string }>(
-    "DELETE FROM media_files m WHERE NOT EXISTS (SELECT 1 FROM games g WHERE g.image = m.id OR g.image = m.data) RETURNING m.id",
+/** Adds a game, or saves changes to the one with the same id. */
+export async function PUT(request: Request) {
+  if (!(await isOwner())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const game = await request.json().catch(() => null);
+  const text = (value: unknown, max: number) => (typeof value === "string" ? value.trim().slice(0, max) : "");
+  const id = text(game?.id, 100);
+  const title = text(game?.title, 200);
+  const description = text(game?.description, 5000);
+  if (!id || !title || !description) return NextResponse.json({ error: "A game needs a title and a description." }, { status: 400 });
+  for (const [label, link] of [["game", game.gameUrl], ["trailer", game.videoUrl]]) {
+    if (link && !safeLink(link)) return NextResponse.json({ error: `The ${label} link must start with https:// or /.` }, { status: 400 });
+  }
+  const accent = ["primary", "secondary", "accent"].includes(game.accent) ? game.accent : "primary";
+
+  await query(
+    `INSERT INTO games (id, title, status, description, image, video_url, game_url, accent, cta, sort_order)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,(SELECT COALESCE(MAX(sort_order) + 1, 0) FROM games))
+     ON CONFLICT (id) DO UPDATE SET title=$2, status=$3, description=$4, image=$5, video_url=$6, game_url=$7, accent=$8, cta=$9, updated_at=now()`,
+    [id, title, text(game.status, 100), description, safeImage(game.image) || null, safeLink(game.videoUrl) || null, safeLink(game.gameUrl), accent, text(game.cta, 100) || "Play now"],
   );
-  return NextResponse.json({ ok: true, purged: result.length });
-}
-
-export async function POST(request: Request) {
-  if (!(await isAdmin())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const body = await request.json();
-  if (!body?.id || !body?.filename || !body?.mimeType || !body?.data) return NextResponse.json({ error: "Invalid media" }, { status: 400 });
-  await query("INSERT INTO media_files (id, game_id, filename, mime_type, data) VALUES ($1,$2,$3,$4,$5) ON CONFLICT (id) DO UPDATE SET filename=$3, mime_type=$4, data=$5", [body.id, body.gameId ?? null, body.filename, body.mimeType, body.data]);
-  return NextResponse.json({ id: body.id, src: body.data });
-}
-
-export async function PATCH(request: Request) {
-  if (!(await isAdmin())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const body = await request.json();
-  if (!body?.id) return NextResponse.json({ error: "Missing media id" }, { status: 400 });
-  const rows = await query<{ data: string }>("SELECT data FROM media_files WHERE id = $1", [body.id]);
-  return rows[0] ? NextResponse.json({ src: rows[0].data }) : NextResponse.json({ error: "Not found" }, { status: 404 });
+  return NextResponse.json({ ok: true });
 }
