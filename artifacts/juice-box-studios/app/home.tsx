@@ -4,7 +4,7 @@ import GameList from "@/components/game-list";
 import NewsletterForm from "@/components/newsletter-form";
 import PlanetMaker from "@/components/planet-maker";
 import SiteFooter from "@/components/site-footer";
-import type { Demo } from "@/lib/demo";
+import { ITCH_URL, type Demo } from "@/lib/demo";
 import type { Game } from "@/lib/games";
 
 const features = [
@@ -75,6 +75,7 @@ export default function Home({ demos, games }: { demos: Demo[]; games: Game[] })
                 : "The first playable version is being made right now. When it is ready, the demo will be a free download on this page. We are making the game for Windows, Mac and Linux, and early access on Steam is the plan after the demo."}
             </p>
             <div className="mt-6"><DemoButtons demos={demos} details /></div>
+            {ITCH_URL && <a href={ITCH_URL} target="_blank" rel="noreferrer" className="mt-5 inline-block text-lg font-bold underline underline-offset-4">Also on itch.io</a>}
           </div>
         </section>
 

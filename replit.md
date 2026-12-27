@@ -24,6 +24,7 @@ Until setup has run, the site shows the games in `src/lib/games.ts`.
 ## Game downloads
 
 - **Free demo:** the homepage links to `ember-to-orbit-demo-setup.exe` (Windows), `ember-to-orbit-demo-mac.zip` and `ember-to-orbit-demo-linux.tar.gz` on this repo's `demo` GitHub release. To publish a new version, replace the files. Each button appears once its file exists, and sizes and dates catch up within about 10 minutes.
+- **itch.io:** set `ITCH_URL` in `src/lib/demo.ts` to the demo's page to show an "Also on itch.io" link. It is hidden while empty.
 - **Full game:** not on this site. It is saved for Steam. This repo is public, so never put the full game in a commit, a release or a workflow artifact.
 
 ## Stack
