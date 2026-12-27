@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent, type React
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ChevronLeft, ChevronRight, FlaskConical, Hammer, Pause, Sword, Volume2, VolumeX, Wind } from "lucide-react";
-import artwork from "@/assets/images/game-1.png";
+import artwork from "./title.jpg";
 import { Button } from "@/components/ui/button";
 import { FOES, MAX, STEP, createGame, currentLord, step, type Action, type Game, type Input } from "./engine";
 import { Renderer } from "./render";
