@@ -21,6 +21,11 @@ The editor is at `/admin`. Set these in the hosting settings (never in the repo)
 
 Until setup has run, the site shows the games in `src/lib/games.ts`.
 
+## Game downloads
+
+- **Free demo:** the homepage links to `ember-to-orbit-demo-windows.zip` on this repo's `demo` GitHub release. To publish a new version, replace that file. The page picks up its size and date within about 10 minutes.
+- **Full game:** `/admin` uploads and downloads it for the signed-in owner only. It is stored in a private Cloudflare R2 bucket, set with `R2_ACCOUNT_ID`, `R2_BUCKET`, `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` in the hosting settings. The bucket needs a CORS policy that allows `PUT` with `Content-Type` from the site; `/admin` shows it until the settings are in. This repo is public, so never put the full game in a commit, a release or a workflow artifact.
+
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9

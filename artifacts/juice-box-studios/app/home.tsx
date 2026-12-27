@@ -6,6 +6,8 @@ import { ArrowRight, Sword, Scroll, Flame, Star, Sparkles, Crown } from "lucide-
 import GameManager, { type Game } from "@/components/game-manager";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import DemoDownload from "@/components/demo-download";
+import type { Demo } from "@/lib/demo";
 
 // Files in public/images. A plain <img> needs a URL string; importing a PNG in Next.js gives an object.
 const logoPath = "/images/juice-box-logo.png";
@@ -34,7 +36,7 @@ const staggerContainer: Variants = {
 const discordInviteUrl = "https://discord.gg/hHdfWYGKW";
 const contactEmail = "juiceboxstudios999@gmail.com";
 
-export default function Home() {
+export default function Home({ demo }: { demo: Demo | null }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: containerRef });
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
@@ -50,6 +52,7 @@ export default function Home() {
           <span className="font-bold text-lg lg:text-xl tracking-tighter hidden sm:inline-block cinzel text-glow">JUICE BOX STUDIOS</span>
         </div>
         <div className="hidden md:flex items-center gap-6 font-sans font-bold text-sm uppercase tracking-wider">
+          <a href="#demo" className="hover:text-accent transition-colors">Free demo</a>
           <a href="#lore" className="hover:text-primary transition-colors">Lore</a>
           <a href="#realms" className="hover:text-secondary transition-colors">Realms</a>
           <a href="#guild" className="hover:text-accent transition-colors">Guild</a>
@@ -98,6 +101,8 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
+
+      <DemoDownload demo={demo} />
 
       {/* Manifesto / Lore Section */}
       <section id="lore" className="py-32 relative">

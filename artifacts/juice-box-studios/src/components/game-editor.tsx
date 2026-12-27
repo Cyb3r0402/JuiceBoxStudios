@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { Archive, LogOut, Pencil, Plus, Trash2 } from "lucide-react";
 import { signOut } from "@/lib/auth-client";
@@ -21,7 +21,7 @@ async function send(url: string, init: RequestInit) {
   return data;
 }
 
-export default function GameEditor() {
+export default function GameEditor({ children }: { children?: ReactNode }) {
   const router = useRouter();
   const [games, setGames] = useState<Game[] | null>(null);
   const [draft, setDraft] = useState<Game | null>(null);
@@ -114,6 +114,8 @@ export default function GameEditor() {
         {error && !draft && <p role="alert" className="text-destructive">{error}</p>}
         {!games && !error && <p className="text-muted-foreground">Loading games...</p>}
         {games?.length === 0 && <p className="text-muted-foreground">No games yet. Add your first one.</p>}
+
+        {children}
 
         <ul className="flex flex-col gap-4">
           {games?.map((game) => (
