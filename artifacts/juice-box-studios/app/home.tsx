@@ -37,7 +37,7 @@ const staggerContainer: Variants = {
 const discordInviteUrl = "https://discord.gg/hHdfWYGKW";
 const contactEmail = "juiceboxstudios999@gmail.com";
 
-export default function Home({ demo }: { demo: Demo | null }) {
+export default function Home({ demos }: { demos: Demo[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: containerRef });
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
@@ -103,7 +103,7 @@ export default function Home({ demo }: { demo: Demo | null }) {
         </div>
       </section>
 
-      <DemoDownload demo={demo} />
+      <DemoDownload demos={demos} />
 
       {/* Manifesto / Lore Section */}
       <section id="lore" className="py-32 relative">
