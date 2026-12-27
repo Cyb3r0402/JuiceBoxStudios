@@ -11,6 +11,22 @@ _Replace the heading above with the project's name, and this line with one sente
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
 - Required env: `DATABASE_URL` — Postgres connection string
 
+### Game editor (`artifacts/juice-box-studios`)
+
+The editor is at `/admin`. Set these in the hosting settings (never in the repo), then open `/setup` once:
+
+- `DATABASE_URL` — Postgres connection string
+- `BETTER_AUTH_SECRET` — long random value that signs sessions
+- `STUDIO_SETUP_CODE` — random value of at least 20 characters. `/setup` asks for it before it creates the tables and the owner's password. Remove it afterwards to turn `/setup` off, and set a new one to reset a forgotten password.
+
+Until setup has run, the site shows the games in `src/lib/games.ts`.
+
+## Game downloads
+
+- **Free demo:** the homepage links to `ember-to-orbit-demo-setup.exe` (Windows), `ember-to-orbit-demo-mac.zip` and `ember-to-orbit-demo-linux.tar.gz` on this repo's `demo` GitHub release. To publish a new version, replace the files. Each button appears once its file exists, and sizes and dates catch up within about 10 minutes.
+- **itch.io:** set `ITCH_URL` in `src/lib/demo.ts` to the demo's page to show an "Also on itch.io" link. It is hidden while empty.
+- **Full game:** not on this site. It is saved for Steam. This repo is public, so never put the full game in a commit, a release or a workflow artifact.
+
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
@@ -35,6 +51,13 @@ _Describe the high-level user-facing capabilities of this app once they exist._
 ## User preferences
 
 _Populate as you build — explicit user instructions worth remembering across sessions._
+
+## Website (artifacts/juice-box-studios)
+
+- Contact address and social links: `src/lib/site.ts`. A link with an empty `url` stays hidden.
+- Games with a game link show as playable on the homepage. Games without one show under "On the drawing board".
+- Tag ad links with `?utm_source=reddit&utm_campaign=launch`. The tags are saved with each signup; the list downloads from `/admin`.
+- Say only what is true of the games today, and label art that is not gameplay.
 
 ## Gotchas
 

@@ -1,21 +1,13 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle } from "lucide-react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Page not found | Juice Box Studios" };
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-md mx-4">
-        <CardContent className="pt-6">
-          <div className="flex mb-4 gap-2">
-            <AlertCircle className="h-8 w-8 text-red-500" />
-            <h1 className="text-2xl font-bold text-gray-900">404 Page Not Found</h1>
-          </div>
-
-          <p className="mt-4 text-sm text-gray-600">
-            Did you forget to add the page to the router?
-          </p>
-        </CardContent>
-      </Card>
-    </div>
+    <main className="font-body flex min-h-screen flex-col items-center justify-center gap-5 bg-space px-6 text-center text-foam">
+      <h1 className="font-title text-5xl sm:text-7xl">Lost in space</h1>
+      <p className="max-w-md text-lg text-foam/85">There is no page at this address. It may have moved, or the link may have a typo.</p>
+      <a href="/" className="inline-flex min-h-12 items-center rounded-full bg-sun px-7 text-lg font-bold text-ink">Back to the beach</a>
+    </main>
   );
 }
