@@ -230,6 +230,9 @@ export default function Home() {
               <a href={`mailto:${contactEmail}`} className="font-bold text-primary hover:text-primary/80 transition-colors">
                 {contactEmail}
               </a>
+              <a href="/sign-in" className="text-xs text-muted-foreground/50 transition-colors hover:text-primary">
+                Studio access
+              </a>
               .
             </p>
           </motion.div>

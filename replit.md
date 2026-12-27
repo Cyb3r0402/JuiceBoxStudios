@@ -11,6 +11,16 @@ _Replace the heading above with the project's name, and this line with one sente
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
 - Required env: `DATABASE_URL` — Postgres connection string
 
+### Game editor (`artifacts/juice-box-studios`)
+
+The editor is at `/admin`. Set these in the hosting settings (never in the repo), then open `/setup` once:
+
+- `DATABASE_URL` — Postgres connection string
+- `BETTER_AUTH_SECRET` — long random value that signs sessions
+- `STUDIO_SETUP_CODE` — random value of at least 20 characters. `/setup` asks for it before it creates the tables and the owner's password. Remove it afterwards to turn `/setup` off, and set a new one to reset a forgotten password.
+
+Until setup has run, the site shows the games in `src/lib/games.ts`.
+
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
