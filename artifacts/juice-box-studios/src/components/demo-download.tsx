@@ -1,0 +1,33 @@
+import { Download } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import type { Demo } from "@/lib/demo";
+import { fileDetails } from "@/lib/file-details";
+
+export default function DemoDownload({ demo }: { demo: Demo | null }) {
+  const details = demo && fileDetails(demo.bytes, demo.updatedAt);
+  return (
+    <section id="demo" className="relative scroll-mt-20 py-24">
+      <div className="container mx-auto px-6">
+        <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 rounded-sm border border-accent/30 bg-card/60 px-6 py-16 text-center">
+          <p className="font-bold uppercase tracking-widest text-accent">{demo ? "Free demo" : "Free demo coming soon"}</p>
+          <h2 className="cinzel text-4xl font-black uppercase tracking-tight md:text-6xl">Endless Planets</h2>
+          <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            Our open world game in the making: sunny beaches, living cities and alien worlds, on planets that never run out. The demo is free, and it keeps growing as we build.
+          </p>
+          {demo ? (
+            <>
+              <Button asChild size="lg" className="cinzel h-14 bg-accent px-8 text-base font-bold uppercase tracking-wider text-accent-foreground hover:bg-accent/90">
+                <a href={demo.url}><Download /> Download free demo</a>
+              </Button>
+              <p className="text-sm text-muted-foreground">For Windows PC.{details && ` Latest version: ${details}.`}</p>
+            </>
+          ) : (
+            <Button asChild size="lg" variant="outline" className="cinzel h-14 px-8 text-base font-bold uppercase tracking-wider">
+              <a href="#join">Tell me when it&apos;s ready</a>
+            </Button>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}

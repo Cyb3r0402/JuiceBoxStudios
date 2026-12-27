@@ -12,6 +12,8 @@ import game3 from "@/assets/images/game-3.png";
 import studioBg from "@/assets/images/studio.png";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import DemoDownload from "@/components/demo-download";
+import type { Demo } from "@/lib/demo";
 
 const defaultGames: Game[] = [
   { id: "crown-of-ash", title: "Crown of Ash", status: "Now Forging", description: "A brutal action RPG where a fallen knight battles through a crumbling empire. Master heavy combat, gather the ashes of fallen lords, and reclaim your lost humanity in a dying world.", image: game1, videoUrl: "", accent: "primary", cta: "Enter the Citadel" },
@@ -35,7 +37,7 @@ const staggerContainer: Variants = {
 const discordInviteUrl = "https://discord.gg/hHdfWYGKW";
 const contactEmail = "juiceboxstudios999@gmail.com";
 
-export default function Home() {
+export default function Home({ demo }: { demo: Demo | null }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: containerRef });
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
@@ -51,6 +53,7 @@ export default function Home() {
           <span className="font-bold text-lg lg:text-xl tracking-tighter hidden sm:inline-block cinzel text-glow">JUICE BOX STUDIOS</span>
         </div>
         <div className="hidden md:flex items-center gap-6 font-sans font-bold text-sm uppercase tracking-wider">
+          <a href="#demo" className="hover:text-accent transition-colors">Free demo</a>
           <a href="#lore" className="hover:text-primary transition-colors">Lore</a>
           <a href="#realms" className="hover:text-secondary transition-colors">Realms</a>
           <a href="#guild" className="hover:text-accent transition-colors">Guild</a>
@@ -99,6 +102,8 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
+
+      <DemoDownload demo={demo} />
 
       {/* Manifesto / Lore Section */}
       <section id="lore" className="py-32 relative">

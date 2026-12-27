@@ -21,6 +21,11 @@ The editor is at `/admin`. Set these in the hosting settings (never in the repo)
 
 Until setup has run, the site shows the games in `src/lib/games.ts`.
 
+## Game downloads
+
+- **Free demo:** the homepage links to `planets-demo-windows.zip` on this repo's `demo` GitHub release. To publish a new version, replace that file. The page picks up its size and date within about 10 minutes.
+- **Full game:** `/admin` uploads and downloads it for the signed-in owner only. It needs a private Vercel Blob store connected to the project. This repo is public, so never put the full game in a commit, a release or a workflow artifact.
+
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
