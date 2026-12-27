@@ -1,4 +1,4 @@
-import DemoButton from "@/components/demo-button";
+import DemoButtons from "@/components/demo-buttons";
 import EmberScene from "@/components/ember-scene";
 import GameList from "@/components/game-list";
 import NewsletterForm from "@/components/newsletter-form";
@@ -14,7 +14,7 @@ const features = [
   { title: "Magic you make yours", text: "Weighty combat, spells you can customize, and a character you design. Play it in first or third person." },
 ];
 
-export default function Home({ demo, games }: { demo: Demo | null; games: Game[] }) {
+export default function Home({ demos, games }: { demos: Demo[]; games: Game[] }) {
   return (
     <div className="font-body bg-space text-foam">
       <header className="absolute inset-x-0 top-0 z-10 px-5 py-4 sm:px-8">
@@ -38,8 +38,8 @@ export default function Home({ demo, games }: { demo: Demo | null; games: Game[]
             <p className="mx-auto mt-5 max-w-xl text-balance text-xl font-semibold leading-snug sm:text-2xl">
               A 3D open world game. Start at a campfire on the beach. End up among the stars.
             </p>
-            <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:items-start">
-              <DemoButton demo={demo} />
+            <div className={`mt-7 flex flex-col items-center justify-center gap-3 ${demos.length > 1 ? "" : "sm:flex-row"}`}>
+              <DemoButtons demos={demos} />
               <a href="#ember-to-orbit" className="inline-flex min-h-14 items-center rounded-full bg-ink/70 px-8 text-lg font-bold hover:bg-ink">See what we&apos;re building</a>
             </div>
           </div>
@@ -70,11 +70,11 @@ export default function Home({ demo, games }: { demo: Demo | null; games: Game[]
           <div className="mx-auto mt-20 max-w-6xl rounded-3xl bg-foam px-5 py-10 text-ink sm:px-12">
             <h2 className="font-title text-3xl sm:text-4xl">Where it stands</h2>
             <p className="mt-3 max-w-prose text-lg leading-relaxed">
-              {demo
+              {demos.length
                 ? "The first demo is out, and it is free. It is an early version, and it gets updated as we build. We are making the game for Windows, Mac and Linux, and early access on Steam is the plan after the demo."
                 : "The first playable version is being made right now. When it is ready, the demo will be a free download on this page. We are making the game for Windows, Mac and Linux, and early access on Steam is the plan after the demo."}
             </p>
-            <div className="mt-6"><DemoButton demo={demo} /></div>
+            <div className="mt-6"><DemoButtons demos={demos} details /></div>
           </div>
         </section>
 

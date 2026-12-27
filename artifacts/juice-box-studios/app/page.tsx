@@ -1,5 +1,5 @@
 import Home from "@/app/home";
-import { getDemo } from "@/lib/demo";
+import { getDemos } from "@/lib/demo";
 import { defaultGames } from "@/lib/games";
 import { loadGames } from "@/lib/games-store";
 import { siteUrl } from "@/lib/site";
@@ -19,8 +19,8 @@ const studio = {
 };
 
 export default async function Page() {
-  const [demo, games] = await Promise.all([
-    getDemo(),
+  const [demos, games] = await Promise.all([
+    getDemos(),
     loadGames().catch((error) => {
       console.error("Could not load games", error);
       return defaultGames;
@@ -29,7 +29,7 @@ export default async function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(studio) }} />
-      <Home demo={demo} games={games} />
+      <Home demos={demos} games={games} />
     </>
   );
 }
