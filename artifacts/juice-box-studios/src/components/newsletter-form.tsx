@@ -72,7 +72,7 @@ export default function NewsletterForm() {
             setEmail(event.target.value);
             if (!saving) setStatus({ type: "idle" });
           }}
-          className="min-h-14 min-w-0 flex-1 rounded-full bg-foam px-6 text-lg text-ink placeholder:text-ink/60"
+          className="min-h-14 min-w-0 flex-1 rounded-full bg-white px-6 text-lg text-ink placeholder:text-ink/60"
         />
         <button type="submit" disabled={saving} className="min-h-14 rounded-full bg-ember px-8 text-lg font-bold text-ink transition-transform hover:scale-[1.03] disabled:opacity-70">
           {saving ? "Saving..." : "Sign me up"}

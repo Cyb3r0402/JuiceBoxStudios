@@ -1,105 +1,120 @@
+import AgeSlider from "@/components/age-slider";
 import DemoButtons from "@/components/demo-buttons";
-import EmberScene from "@/components/ember-scene";
 import GameList from "@/components/game-list";
+import GamePicture from "@/components/game-picture";
 import NewsletterForm from "@/components/newsletter-form";
-import PlanetMaker from "@/components/planet-maker";
+import PlanetHero from "@/components/planet-hero";
 import SiteFooter from "@/components/site-footer";
+import SpellMixer from "@/components/spell-mixer";
 import { ITCH_URL, type Demo } from "@/lib/demo";
 import type { Game } from "@/lib/games";
 
-const features = [
-  { title: "Planets that never run out", text: "Every planet is generated and 60 miles across. Beach worlds, alien worlds, and a second Earth from the future." },
-  { title: "From cave to city", text: "Begin with a campfire and a stone tool. Work your way up through the ages to modern streets, and then past them." },
-  { title: "Cities with people in them", text: "Many styles of generated city, with cars on the roads and townspeople who look different and have things to say." },
-  { title: "Magic you make yours", text: "Weighty combat, spells you can customize, and a character you design. Play it in first or third person." },
-];
+const section = "mx-auto w-full max-w-7xl px-5 sm:px-8";
+const heading = "font-title text-balance text-4xl leading-[1.08] sm:text-6xl";
+const navLink = "inline-flex min-h-11 items-center rounded-full px-3 hover:bg-white/15 sm:px-4";
 
 export default function Home({ demos, games }: { demos: Demo[]; games: Game[] }) {
   return (
-    <div className="font-body bg-space text-foam">
-      <header className="absolute inset-x-0 top-0 z-10 px-5 py-4 sm:px-8">
-        <nav aria-label="Main" className="mx-auto flex max-w-6xl items-center justify-between gap-4 font-bold">
-          <a href="/" className="flex items-center gap-3">
-            <img src="/images/logo-mark.webp" alt="" width={44} height={44} className="size-11 rounded-xl" />
-            <span className="font-title whitespace-nowrap text-lg max-[380px]:sr-only sm:text-xl">Juice Box Studios</span>
+    <div className="font-body bg-white text-ink">
+      <header className="fixed inset-x-0 top-3 z-20 px-3 sm:top-5">
+        <nav aria-label="Main" className="mx-auto flex max-w-3xl items-center justify-between gap-2 rounded-full bg-ink/80 p-1.5 font-semibold text-white backdrop-blur-lg">
+          <a href="/" className="flex min-h-11 items-center gap-3 rounded-full pr-2">
+            <img src="/images/logo-mark.webp" alt="" width={44} height={44} className="size-11 rounded-full" />
+            <span className="whitespace-nowrap font-bold max-[460px]:sr-only">Juice Box Studios</span>
           </a>
-          <div className="flex items-center gap-1 sm:gap-3">
-            <a href="#games" className="inline-flex min-h-11 items-center px-2 hover:underline sm:px-3">Games</a>
-            <a href="#news" className="inline-flex min-h-11 items-center px-2 hover:underline sm:px-3">News</a>
+          <div className="flex items-center">
+            <a href="#ember-to-orbit" className={`${navLink} max-sm:hidden`}>The game</a>
+            <a href="#games" className={navLink}>Games</a>
+            <a href="#news" className={navLink}>News</a>
+            <a href="#demo" className="ml-1 inline-flex min-h-11 items-center rounded-full bg-ember px-5 font-bold text-ink hover:bg-white">Demo</a>
           </div>
         </nav>
       </header>
 
       <main>
-        <section className="relative flex min-h-[max(100svh,46rem)] flex-col overflow-hidden bg-[#0b1a5c] lg:min-h-[max(100svh,50rem)]">
-          <EmberScene className="absolute inset-0 size-full" />
-          <div className="relative mx-auto w-full max-w-6xl px-5 pt-24 text-center sm:px-8 sm:pt-28">
-            <h1 className="font-title text-[clamp(3.4rem,11vw,7rem)] leading-[0.9] [text-shadow:0_4px_0_#0b2545]">Ember to Orbit</h1>
-            <p className="mx-auto mt-5 max-w-xl text-balance text-xl font-semibold leading-snug sm:text-2xl">
-              A 3D open world game. Start at a campfire on the beach. End up among the stars.
-            </p>
-            <div className={`mt-7 flex flex-col items-center justify-center gap-3 ${demos.length > 1 ? "" : "sm:flex-row"}`}>
-              <DemoButtons demos={demos} />
-              <a href="#ember-to-orbit" className="inline-flex min-h-14 items-center rounded-full bg-ink/70 px-8 text-lg font-bold hover:bg-ink">See what we&apos;re building</a>
-            </div>
+        <PlanetHero>
+          <h1 className="font-title text-[clamp(2.75rem,8.4vw,7.5rem)] leading-[0.95]">Ember<br />to Orbit</h1>
+          <p className="mt-5 max-w-xl text-balance text-xl font-medium leading-snug sm:text-2xl">
+            An open world game with endless planets. Start at a campfire. End up among the stars.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <DemoButtons demos={demos} />
           </div>
-          <p className="absolute inset-x-0 bottom-3 px-5 text-center text-sm font-semibold text-ink">Illustration, not gameplay</p>
+        </PlanetHero>
+
+        <section id="ember-to-orbit" className={`${section} scroll-mt-24 pb-24 pt-24 sm:pb-32 sm:pt-36`}>
+          <h2 className={`${heading} max-w-4xl`}>Grow one town through seven ages</h2>
+          <p className="mb-10 mt-5 max-w-2xl text-lg leading-relaxed text-ink/80 sm:mb-14 sm:text-xl">
+            Bring wood, stone and ore to the hearth and your town moves on to the next age. This is the same beach, from the same spot. Drag to see what happens to it.
+          </p>
+          <AgeSlider />
+          <p className="mt-4 text-ink/70">The pictures on this page are from the early version of the game we have running today.</p>
         </section>
 
-        <section id="ember-to-orbit" className="scroll-mt-4 bg-linear-to-b from-[#0a5f86] via-deep to-space px-5 pb-24 pt-20 sm:px-8 sm:pt-28">
-          <div className="mx-auto grid max-w-6xl gap-16 lg:grid-cols-[3fr_2fr]">
-            <div>
-              <h2 className="font-title text-balance text-4xl leading-tight sm:text-6xl">One campfire. Endless worlds.</h2>
-              <p className="mt-5 max-w-prose text-lg leading-relaxed text-foam/90">
-                Ember to Orbit is our big one: a bright, sunny open world you explore with other people. We are building it now, and this is what we are aiming for.
-              </p>
-              <dl className="mt-12 grid gap-x-10 gap-y-9 sm:grid-cols-2">
-                {features.map((feature) => (
-                  <div key={feature.title}>
-                    <dt className="font-title text-2xl text-sun">{feature.title}</dt>
-                    <dd className="mt-2 leading-relaxed text-foam/90">{feature.text}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-            <div className="self-center">
-              <PlanetMaker />
-            </div>
+        <section className={`${section} pb-24 sm:pb-32`}>
+          <h2 className={`${heading} max-w-4xl`}>A whole planet to get lost on</h2>
+          <p className="mb-10 mt-5 max-w-2xl text-lg leading-relaxed text-ink/80 sm:mb-14 sm:text-xl">
+            Every planet is 60 miles across, with towns to visit, camps to raid and wardens to beat. Go on foot, on a horse, or behind the wheel.
+          </p>
+          <div className="grid gap-4 sm:gap-5 lg:grid-cols-3">
+            <PictureCard name="city" alt="The player and townspeople in a sunny square between glass towers and palm trees" title="Cities with people in them" text="Townspeople have jobs, opinions and somewhere to be. Stop one and say hello." className="lg:col-span-2" />
+            <SpellMixer />
+            <PictureCard name="fight" alt="A knight faces a warden twice their size, between white columns" title="Fights with weight" text="Dodge, block, and read the swing before it lands." />
+            <PictureCard name="number" alt="The player looks over a town among turquoise hills and purple mountains" title="Any number is a planet" text="Type one in and the game makes that world. This is planet 77. Give a friend the same number and they get the same place." className="lg:col-span-2" />
           </div>
+        </section>
 
-          <div className="mx-auto mt-20 max-w-6xl rounded-3xl bg-foam px-5 py-10 text-ink sm:px-12">
-            <h2 className="font-title text-3xl sm:text-4xl">Where it stands</h2>
-            <p className="mt-3 max-w-prose text-lg leading-relaxed">
-              {demos.length
-                ? "The first demo is out, and it is free. It is an early version, and it gets updated as we build. We are making the game for Windows, Mac and Linux, and early access on Steam is the plan after the demo."
-                : "The first playable version is being made right now. When it is ready, the demo will be a free download on this page. We are making the game for Windows, Mac and Linux, and early access on Steam is the plan after the demo."}
-            </p>
-            <div className="mt-6"><DemoButtons demos={demos} details /></div>
-            {ITCH_URL && <a href={ITCH_URL} target="_blank" rel="noreferrer" className="mt-5 inline-block text-lg font-bold underline underline-offset-4">Also on itch.io</a>}
+        <section id="demo" className={`${section} scroll-mt-24 pb-24 sm:pb-32`}>
+          <div className="grid overflow-hidden rounded-[2rem] bg-sun lg:grid-cols-2">
+            <div className="p-6 py-10 sm:p-12 lg:py-16">
+              <h2 className="font-title text-balance text-4xl leading-[1.08] sm:text-5xl">{demos.length ? "Solara is free to explore" : "The free demo is almost here"}</h2>
+              <p className="mt-5 max-w-prose text-lg leading-relaxed">
+                The demo is one whole planet: Solara, with its beaches, cities, wardens and magic. You play it on your own. The full game adds every other planet and playing with friends, and is planned for early access on Steam.
+              </p>
+              <div className="mt-7"><DemoButtons demos={demos} details /></div>
+              {demos.length > 0 && (
+                <p className="mt-5 max-w-prose">This is an early version and it isn&apos;t signed yet, so Windows or your Mac may warn you the first time you open it.</p>
+              )}
+              {ITCH_URL && <a href={ITCH_URL} target="_blank" rel="noreferrer" className="mt-5 inline-block text-lg font-bold underline underline-offset-4">Also on itch.io</a>}
+            </div>
+            <GamePicture name="demo" alt="Solara's city, seen from above the beach" sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-video size-full object-cover" />
           </div>
         </section>
 
         {games.length > 0 && (
-          <section id="games" className="scroll-mt-4 px-5 py-20 sm:px-8 sm:py-24">
-            <div className="mx-auto max-w-6xl">
-              <h2 className="font-title text-4xl sm:text-6xl">More from the studio</h2>
-              <div className="mt-12"><GameList games={games} /></div>
+          <section id="games" className="scroll-mt-10 bg-ink py-24 text-white sm:py-32">
+            <div className={section}>
+              <h2 className={heading}>More from the studio</h2>
+              <div className="mt-10 sm:mt-14"><GameList games={games} /></div>
             </div>
           </section>
         )}
 
-        <section id="news" className="scroll-mt-4 px-5 pb-28 pt-12 sm:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="font-title text-balance text-4xl sm:text-6xl">Be there for the first ember</h2>
-            <p className="mb-8 mt-4 text-balance text-lg leading-relaxed text-foam/85">
+        <section id="news" className="relative isolate overflow-hidden bg-ink text-white">
+          <GamePicture name="night" alt="" className="absolute inset-0 -z-20 size-full object-cover" />
+          <div className="absolute inset-0 -z-10 bg-ink/70" />
+          <div className="mx-auto max-w-2xl px-5 py-28 text-center sm:px-8 sm:py-40">
+            <h2 className={heading}>Get there first</h2>
+            <p className="mb-8 mt-5 text-balance text-lg leading-relaxed text-white/90 sm:text-xl">
               Leave your email and we will write when there is a new demo or a new game. Nothing else, and you can leave the list whenever you like.
             </p>
             <NewsletterForm />
-            <p className="mt-2 text-sm text-foam/70">We only use your email for studio news. <a href="/privacy" className="underline">How we handle it</a></p>
+            <p className="mt-2 text-sm text-white/85">We only use your email for studio news. <a href="/privacy" className="underline">How we handle it</a></p>
           </div>
         </section>
       </main>
       <SiteFooter />
     </div>
+  );
+}
+
+function PictureCard({ name, alt, title, text, className = "" }: { name: string; alt: string; title: string; text: string; className?: string }) {
+  return (
+    <article className={`group relative isolate flex min-h-96 flex-col justify-end overflow-hidden rounded-[2rem] bg-ink p-6 text-white sm:min-h-[30rem] sm:p-8 ${className}`}>
+      <GamePicture name={name} alt={alt} sizes="(min-width: 1024px) 66vw, 100vw" className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+      <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink/90 via-ink/20 via-50% to-transparent" />
+      <h3 className="font-title text-2xl sm:text-3xl">{title}</h3>
+      <p className="mt-2 max-w-md text-lg text-white/90">{text}</p>
+    </article>
   );
 }

@@ -58,6 +58,8 @@ _Populate as you build — explicit user instructions worth remembering across s
 - Games with a game link show as playable on the homepage. Games without one show under "On the drawing board".
 - Tag ad links with `?utm_source=reddit&utm_campaign=launch`. The tags are saved with each signup; the list downloads from `/admin`.
 - Say only what is true of the games today, and label art that is not gameplay.
+- Ember to Orbit text for planets, ages and spells: `src/lib/ember.ts`. It copies the game's own wording, so update it when the game changes.
+- Game pictures: `public/images/ember`. Each has `name.webp` (1920x1080) and `name-small.webp` (960x540); the six planets also have `name-thumb.webp` (224x140). `age-0` to `age-6` show one town from one camera spot.
 
 ## Gotchas
 
