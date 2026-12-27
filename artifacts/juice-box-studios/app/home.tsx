@@ -71,8 +71,8 @@ export default function Home({ demo, games }: { demo: Demo | null; games: Game[]
             <h2 className="font-title text-3xl sm:text-4xl">Where it stands</h2>
             <p className="mt-3 max-w-prose text-lg leading-relaxed">
               {demo
-                ? "The first demo is out, and it is free. It is an early version, and it gets updated as we build. Windows PC comes first, and early access on Steam is the plan after that."
-                : "The first playable version is being made right now. When it is ready, the demo will be a free download on this page. Windows PC comes first, and early access on Steam is the plan after that."}
+                ? "The first demo is out, and it is free. It is an early version, and it gets updated as we build. We are making the game for Windows, Mac and Linux, and early access on Steam is the plan after the demo."
+                : "The first playable version is being made right now. When it is ready, the demo will be a free download on this page. We are making the game for Windows, Mac and Linux, and early access on Steam is the plan after the demo."}
             </p>
             <div className="mt-6"><DemoButton demo={demo} /></div>
           </div>
