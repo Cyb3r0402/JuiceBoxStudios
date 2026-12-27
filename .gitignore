@@ -3,6 +3,7 @@
 # compiled output
 dist
 public
+!artifacts/juice-box-studios/public
 tmp
 .vercel
 .next
