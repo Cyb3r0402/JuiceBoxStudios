@@ -2,8 +2,9 @@
 
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform, type Variants } from "framer-motion";
-import { ArrowRight, Sword, Scroll, Flame, Star, Sparkles, Crown } from "lucide-react";
+import { Sword, Scroll, Flame, Star, Sparkles, Crown } from "lucide-react";
 import GameManager, { type Game } from "@/components/game-manager";
+import NewsletterForm from "@/components/newsletter-form";
 import logoPath from "@/assets/images/juice-box-logo.png";
 import heroBg from "@/assets/images/hero-bg.png";
 import game1 from "@/assets/images/game-1.png";
@@ -11,7 +12,6 @@ import game2 from "@/assets/images/game-2.png";
 import game3 from "@/assets/images/game-3.png";
 import studioBg from "@/assets/images/studio.png";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 
 const defaultGames: Game[] = [
   { id: "crown-of-ash", title: "Crown of Ash", status: "Now Forging", description: "A brutal action RPG where a fallen knight battles through a crumbling empire. Master heavy combat, gather the ashes of fallen lords, and reclaim your lost humanity in a dying world.", image: game1, videoUrl: "", accent: "primary", cta: "Enter the Citadel" },
@@ -33,6 +33,15 @@ const staggerContainer: Variants = {
 };
 
 const discordInviteUrl = "https://discord.gg/hHdfWYGKW";
+
+// Only links with a url are shown in the footer. Fill one in to make it appear.
+const socialLinks = [
+  { label: "Ravens (Twitter)", url: "" },
+  { label: "Tavern (Discord)", url: discordInviteUrl },
+  { label: "Visions (YouTube)", url: "" },
+  { label: "Steam", url: "" },
+].filter((link) => link.url);
+
 const contactEmail = "juiceboxstudios999@gmail.com";
 
 export default function Home() {
@@ -210,18 +219,7 @@ export default function Home() {
             <p className="text-lg text-muted-foreground font-sans mb-8">
               Join the order's messaging scroll. Receive whispered prophecies, closed beta access rituals, and forbidden development knowledge.
             </p>
-            <form className="flex flex-col sm:flex-row gap-4" onSubmit={(e) => e.preventDefault()}>
-              <Input 
-                type="email" 
-                name="email"
-                aria-label="Email address"
-                placeholder="ENTER YOUR SIGIL (EMAIL)" 
-                className="h-14 bg-black/60 border-white/20 font-sans text-lg rounded-sm focus-visible:ring-primary"
-              />
-              <Button type="submit" className="h-14 px-8 bg-primary text-white font-bold text-lg rounded-sm uppercase hover:bg-primary/80 shrink-0 cinzel tracking-widest">
-                Swear Oath <ArrowRight className="ml-2 w-5 h-5" />
-              </Button>
-            </form>
+            <NewsletterForm />
             <p className="mt-6 text-sm text-muted-foreground font-sans">
               Prefer the tavern fire?{" "}
               <a href={discordInviteUrl} target="_blank" rel="noreferrer" className="font-bold text-primary hover:text-primary/80 transition-colors">
@@ -247,10 +245,9 @@ export default function Home() {
             </div>
             <div className="flex flex-col items-center md:items-end gap-3">
               <div className="flex flex-wrap justify-center md:justify-end gap-x-6 gap-y-3 font-sans font-bold text-sm text-muted-foreground uppercase tracking-widest">
-                <a href="#" className="hover:text-primary transition-colors">Ravens (Twitter)</a>
-                <a href={discordInviteUrl} target="_blank" rel="noreferrer" className="hover:text-primary transition-colors">Tavern (Discord)</a>
-                <a href="#" className="hover:text-primary transition-colors">Visions (YouTube)</a>
-                <a href="#" className="hover:text-primary transition-colors">Steam</a>
+                {socialLinks.map((link) => (
+                  <a key={link.label} href={link.url} target="_blank" rel="noreferrer" className="hover:text-primary transition-colors">{link.label}</a>
+                ))}
               </div>
               <a href={`mailto:${contactEmail}`} className="font-sans text-sm text-muted-foreground hover:text-primary transition-colors">
                 {contactEmail}
