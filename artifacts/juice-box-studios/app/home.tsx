@@ -2,9 +2,9 @@
 
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform, type Variants } from "framer-motion";
+import NewsletterForm from "@/components/newsletter-form";
 import { Sword, Scroll, Flame, Star, Sparkles, Crown } from "lucide-react";
 import GameManager, { type Game } from "@/components/game-manager";
-import NewsletterForm from "@/components/newsletter-form";
 import logoPath from "@/assets/images/juice-box-logo.png";
 import heroBg from "@/assets/images/hero-bg.png";
 import game1 from "@/assets/images/game-1.png";
@@ -12,6 +12,7 @@ import game2 from "@/assets/images/game-2.png";
 import game3 from "@/assets/images/game-3.png";
 import studioBg from "@/assets/images/studio.png";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 const defaultGames: Game[] = [
   { id: "crown-of-ash", title: "Crown of Ash", status: "Now Forging", description: "A brutal action RPG where a fallen knight battles through a crumbling empire. Master heavy combat, gather the ashes of fallen lords, and reclaim your lost humanity in a dying world.", image: game1, videoUrl: "", accent: "primary", cta: "Enter the Citadel" },
