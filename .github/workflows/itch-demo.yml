@@ -1,8 +1,7 @@
 name: Publish demo to itch.io
 
 # Copies the files on the "demo" release to itch.io. Files that have not changed are skipped.
-# Needs the repository secret BUTLER_API_KEY and the repository variable ITCH_PROJECT,
-# for example "juiceboxstudios/ember-to-orbit". Does nothing until both are set.
+# Needs the repository secret BUTLER_API_KEY, an itch.io API key. Does nothing until it is set.
 on:
   workflow_dispatch:
   schedule:
@@ -19,15 +18,15 @@ jobs:
     timeout-minutes: 60
     env:
       BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
-      ITCH_PROJECT: ${{ vars.ITCH_PROJECT }}
+      ITCH_PROJECT: cyb3r0402/ember-to-orbit
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
       - name: Push the demo files
         shell: bash
         run: |
-          if [[ -z "$BUTLER_API_KEY" || -z "$ITCH_PROJECT" ]]; then
-            echo "::notice::Set the BUTLER_API_KEY secret and the ITCH_PROJECT variable to turn on itch.io uploads."
+          if [[ -z "$BUTLER_API_KEY" ]]; then
+            echo "::notice::Set the BUTLER_API_KEY secret to turn on itch.io uploads."
             exit 0
           fi
           assets=$(gh api "repos/$GH_REPO/releases" --paginate --jq '.[] | select(.tag_name == "demo" and (.draft | not)) | .assets[].name')
