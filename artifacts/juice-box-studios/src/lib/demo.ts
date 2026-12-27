@@ -1,7 +1,7 @@
 export type Demo = { url: string; bytes: number; updatedAt: string };
 
 /** Replacing this file on the "demo" GitHub release publishes a new demo. The site needs no change. */
-export const DEMO_URL = "https://github.com/Cyb3r0402/JuiceBoxStudios/releases/download/demo/planets-demo-windows.zip";
+export const DEMO_URL = "https://github.com/Cyb3r0402/JuiceBoxStudios/releases/download/demo/ember-to-orbit-demo-windows.zip";
 
 /** Looks up the newest demo, or returns null when none is published yet. */
 export async function getDemo(): Promise<Demo | null> {

@@ -10,9 +10,9 @@ export default function DemoDownload({ demo }: { demo: Demo | null }) {
       <div className="container mx-auto px-6">
         <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 rounded-sm border border-accent/30 bg-card/60 px-6 py-16 text-center">
           <p className="font-bold uppercase tracking-widest text-accent">{demo ? "Free demo" : "Free demo coming soon"}</p>
-          <h2 className="cinzel text-4xl font-black uppercase tracking-tight md:text-6xl">Endless Planets</h2>
+          <h2 className="cinzel text-4xl font-black uppercase tracking-tight md:text-6xl">Ember to Orbit</h2>
           <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Our open world game in the making: sunny beaches, living cities and alien worlds, on planets that never run out. The demo is free, and it keeps growing as we build.
+            Our open world game in the making takes you from the first campfire to the stars: sunny beaches, living cities and alien worlds, on planets that never run out. The demo is free, and it keeps growing as we build.
           </p>
           {demo ? (
             <>

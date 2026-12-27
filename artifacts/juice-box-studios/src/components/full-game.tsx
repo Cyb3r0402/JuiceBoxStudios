@@ -1,28 +1,42 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { uploadPresigned } from "@vercel/blob/client";
 import { Download, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { fileDetails } from "@/lib/file-details";
 
 type Props = {
-  path: string;
   maxBytes: number;
-  storageReady: boolean;
+  missingSettings: string[];
   file: { bytes: number; updatedAt: string } | null;
   loadFailed: boolean;
 };
 
+/** Uploads with XMLHttpRequest because fetch cannot report upload progress. */
+function putFile(url: string, file: File, onProgress: (percent: number) => void) {
+  return new Promise<void>((resolve, reject) => {
+    const request = new XMLHttpRequest();
+    request.open("PUT", url);
+    request.setRequestHeader("Content-Type", "application/zip");
+    request.upload.onprogress = (event) => event.lengthComputable && onProgress(Math.floor((event.loaded / event.total) * 100));
+    request.onload = () => (request.status >= 200 && request.status < 300 ? resolve() : reject(new Error(`Cloudflare refused the file (error ${request.status}). Check the storage settings.`)));
+    request.onerror = () => reject(new Error("The upload was cut off. Check your connection, and that the bucket's CORS policy allows this site."));
+    request.send(file);
+  });
+}
+
 /** The owner's private copy of the full game, on /admin. */
-export default function FullGame({ path, maxBytes, storageReady, file, loadFailed }: Props) {
+export default function FullGame({ maxBytes, missingSettings, file, loadFailed }: Props) {
   const router = useRouter();
   const [progress, setProgress] = useState<number | null>(null);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [origin, setOrigin] = useState("");
   const uploading = progress !== null;
+
+  useEffect(() => setOrigin(window.location.origin), []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -32,22 +46,18 @@ export default function FullGame({ path, maxBytes, storageReady, file, loadFaile
     setError("");
     if (!(chosen instanceof File) || !chosen.size) return setError("Choose the full game's .zip file first.");
     if (!chosen.name.toLowerCase().endsWith(".zip")) return setError("The full game needs to be a .zip file.");
-    if (chosen.size > maxBytes) return setError(`That file is too big. The limit is ${Math.round(maxBytes / 1e6)} MB.`);
+    if (chosen.size > maxBytes) return setError(`That file is too big. The limit is ${(maxBytes / 1e9).toFixed(1)} GB.`);
     setProgress(0);
     try {
-      await uploadPresigned(path, chosen, {
-        access: "private",
-        handleUploadUrl: "/api/full-game",
-        contentType: "application/zip",
-        multipart: true,
-        onUploadProgress: ({ percentage }) => setProgress(Math.round(percentage)),
-      });
+      const response = await fetch("/api/full-game", { method: "POST" });
+      if (response.status === 401) throw new Error("You are signed out. Sign in again to upload.");
+      if (!response.ok) throw new Error("Could not start the upload. Please try again.");
+      await putFile((await response.json()).url, chosen, setProgress);
       form.reset();
       setMessage("The full game is uploaded. Only you can download it.");
       router.refresh();
     } catch (reason) {
-      console.error(reason);
-      setError("The upload did not finish. Check that you are still signed in, then try again.");
+      setError(reason instanceof Error ? reason.message : "The upload did not finish. Please try again.");
     } finally {
       setProgress(null);
     }
@@ -59,8 +69,22 @@ export default function FullGame({ path, maxBytes, storageReady, file, loadFaile
         <h2 id="full-game-title" className="cinzel text-xl font-bold">Full game</h2>
         <p className="mt-1 text-sm text-muted-foreground">Private. Visitors only get the free demo, and this download works only while you are signed in.</p>
       </div>
-      {!storageReady ? (
-        <p className="text-sm">To turn this on, open your project in Vercel, go to Storage, create a Blob store with access set to Private, connect it to this project, and redeploy.</p>
+      {missingSettings.length ? (
+        <div className="flex flex-col gap-3 text-sm">
+          <p>To turn this on, set up Cloudflare R2 storage:</p>
+          <ol className="flex list-decimal flex-col gap-2 pl-5">
+            <li>In Cloudflare, open R2 and create a bucket. Leave public access off.</li>
+            <li>
+              In the bucket&apos;s settings, add this CORS policy so this site can upload to it:
+              <pre className="mt-2 overflow-x-auto border border-white/10 bg-background p-3 text-xs">{JSON.stringify([{ AllowedOrigins: [origin], AllowedMethods: ["PUT"], AllowedHeaders: ["Content-Type"] }], null, 2)}</pre>
+            </li>
+            <li>Create an R2 API token with Object Read &amp; Write access to only that bucket.</li>
+            <li>
+              Add these settings in Vercel, then redeploy:
+              <ul className="mt-1 list-disc pl-5 font-mono">{missingSettings.map((name) => <li key={name}>{name}</li>)}</ul>
+            </li>
+          </ol>
+        </div>
       ) : (
         <>
           {loadFailed ? (

@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import FullGame from "@/components/full-game";
 import GameEditor from "@/components/game-editor";
 import { isOwner } from "@/lib/auth";
-import { FULL_GAME_PATH, fullGameStorageReady, getFullGame, MAX_FULL_GAME_BYTES } from "@/lib/full-game";
+import { getFullGame, MAX_FULL_GAME_BYTES, missingStorageSettings } from "@/lib/full-game";
 import { missingSettings } from "@/lib/setup";
 
 export const dynamic = "force-dynamic";
@@ -12,10 +12,10 @@ export default async function AdminPage() {
   if (missingSettings().length) redirect("/setup");
   if (!(await isOwner())) redirect("/sign-in");
 
-  const storageReady = fullGameStorageReady();
+  const missing = missingStorageSettings();
   let file = null;
   let loadFailed = false;
-  if (storageReady) {
+  if (!missing.length) {
     try {
       file = await getFullGame();
     } catch (error) {
@@ -26,7 +26,7 @@ export default async function AdminPage() {
 
   return (
     <GameEditor>
-      <FullGame path={FULL_GAME_PATH} maxBytes={MAX_FULL_GAME_BYTES} storageReady={storageReady} file={file} loadFailed={loadFailed} />
+      <FullGame maxBytes={MAX_FULL_GAME_BYTES} missingSettings={missing} file={file} loadFailed={loadFailed} />
     </GameEditor>
   );
 }
