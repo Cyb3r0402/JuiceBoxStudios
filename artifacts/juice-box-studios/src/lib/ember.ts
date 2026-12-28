@@ -3,7 +3,7 @@
 export type Planet = { slug: string; name: string; text: string; alt: string };
 
 export const planets: Planet[] = [
-  { slug: "solara", name: "Solara", text: "Turquoise seas, white beaches and busy modern cities.", alt: "A sandy beach with palm trees, bright blue water and green mountains" },
+  { slug: "solara", name: "Solara", text: "Turquoise seas, white beaches and busy modern cities.", alt: "The player on a quiet beach at sunrise, with a palm tree and mountains across the water" },
   { slug: "terra-nova", name: "Terra Nova", text: "Earth 2.0. White towers, flying cars and spotless parks.", alt: "A red hovercar between pink trees and tall white towers" },
   { slug: "coralis", name: "Coralis", text: "Pink skies over a world of coral trees and curious locals.", alt: "Coral trees and purple grass under a pink sky" },
   { slug: "emberon", name: "Emberon", text: "Black beaches and glowing seas. Bring courage.", alt: "Orange plains and a towered town beside a glowing lava sea" },
