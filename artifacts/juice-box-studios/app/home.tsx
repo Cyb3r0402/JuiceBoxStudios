@@ -63,6 +63,7 @@ export default function Home({ demos, games }: { demos: Demo[]; games: Game[] })
             <PictureCard name="number" alt="The player looks over a town among turquoise hills and purple mountains" title="Any number is a planet" text="Type one in and the game makes that world. This is planet 77. Give a friend the same number and they get the same place." className="lg:col-span-2" fullGame />
             <PictureCard name="character" alt="The character menu, with choices for body, face, outfit, hair, beard and colors" title="Make someone who looks like you" text="Pick a body, a face, hair, clothes and colors, then change your mind whenever you like." className="lg:col-span-2" />
             <PictureCard name="drive" alt="A red car on a city street with glass towers and a snowy peak ahead" title="Take the wheel" text="Cars, hovercars and horses all get you there." />
+            <PictureCard name="forest" alt="The player in cave furs, walking through a sunny forest of palms and tall grass" title="Step off the road" text="Forests, beaches and mountains start where the streets end. Nobody tells you which way to go." className="lg:col-span-3" />
           </div>
         </section>
 

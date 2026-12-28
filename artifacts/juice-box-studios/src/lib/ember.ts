@@ -4,9 +4,9 @@ export type Planet = { slug: string; name: string; text: string; alt: string };
 
 export const planets: Planet[] = [
   { slug: "solara", name: "Solara", text: "Turquoise seas, white beaches and busy modern cities.", alt: "The player on a quiet beach at sunrise, with a palm tree and mountains across the water" },
-  { slug: "terra-nova", name: "Terra Nova", text: "Earth 2.0. White towers, flying cars and spotless parks.", alt: "A red hovercar between pink trees and tall white towers" },
+  { slug: "terra-nova", name: "Terra Nova", text: "Earth 2.0. White towers, flying cars and spotless parks.", alt: "A red hovercar on a white street between blossom trees and tall towers" },
   { slug: "coralis", name: "Coralis", text: "Pink skies over a world of coral trees and curious locals.", alt: "Coral trees and purple grass under a pink sky" },
-  { slug: "emberon", name: "Emberon", text: "Black beaches and glowing seas. Bring courage.", alt: "Orange plains and a towered town beside a glowing lava sea" },
+  { slug: "emberon", name: "Emberon", text: "Black beaches and glowing seas. Bring courage.", alt: "A knight in red grass, looking at a towered town beside a glowing sea" },
   { slug: "glacira", name: "Glacira", text: "Sparkling ice, crystal woods and cosy lantern towns.", alt: "A brick town with tall chimneys among snowy pine trees" },
   { slug: "primora", name: "Primora", text: "A wild first world. Lead its people out of the caves.", alt: "People in furs near huts on a wide plain, with green hills behind" },
 ];
@@ -30,9 +30,9 @@ export const spellForms = [
 ];
 
 export const spellElements = [
-  { name: "Star", text: "Pure damage.", color: "#6fb7ff" },
-  { name: "Fire", text: "Burns over time.", color: "#ff8a45" },
-  { name: "Frost", text: "Slows foes.", color: "#a8f4ff" },
-  { name: "Storm", text: "Staggers foes.", color: "#ffe85a" },
-  { name: "Bloom", text: "Steals life.", color: "#7dff8a" },
+  { name: "Star", text: "Pure damage.", color: "#a9c2e2" },
+  { name: "Fire", text: "Burns over time.", color: "#e8935f" },
+  { name: "Frost", text: "Slows foes.", color: "#bcdfe4" },
+  { name: "Storm", text: "Staggers foes.", color: "#e8d27e" },
+  { name: "Bloom", text: "Steals life.", color: "#a9cc95" },
 ];
