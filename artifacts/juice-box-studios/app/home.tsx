@@ -69,7 +69,7 @@ export default function Home({ demos, games }: { demos: Demo[]; games: Game[] })
             <div className="p-6 py-10 sm:p-12 lg:py-16">
               <h2 className="font-title text-balance text-4xl leading-[1.08] sm:text-5xl">{demos.length ? "Solara is free to explore" : "The free demo is almost here"}</h2>
               <p className="mt-5 max-w-prose text-lg leading-relaxed">
-                The demo is one whole planet: Solara, with its beaches, cities, wardens and magic. You play it on your own. The full game adds every other planet and playing with friends, and is planned for early access on Steam.
+                The demo is one whole planet: Solara, with its beaches, cities, wardens and magic. You play it on your own. The full game adds every other planet and playing with friends. It is coming to itch.io first, then to Steam once it is finished.
               </p>
               <div className="mt-7"><DemoButtons demos={demos} details /></div>
               {demos.length > 0 && (
