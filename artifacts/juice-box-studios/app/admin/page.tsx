@@ -18,9 +18,9 @@ export default async function AdminPage() {
 
   return (
     <GameEditor>
-      <section className="flex flex-wrap items-center justify-between gap-4 border border-white/10 bg-card/40 p-5">
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-card p-5 sm:p-6">
         <div>
-          <h2 className="cinzel text-xl font-bold">Email list</h2>
+          <h2 className="font-title text-lg">Email list</h2>
           <p className="text-sm text-muted-foreground">
             {subscribers ? `${subscribers.length} ${subscribers.length === 1 ? "person has" : "people have"} signed up.` : "The list could not be loaded. Try again in a moment."}
           </p>

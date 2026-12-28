@@ -14,7 +14,7 @@ export default function PrivacyPage() {
   return (
     <div className="font-body flex min-h-screen flex-col bg-white text-ink">
       <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-16 text-lg leading-relaxed text-ink/85">
-        <a href="/" className="font-bold underline">Back to Juice Box Studios</a>
+        <a href="/" className="inline-flex min-h-11 items-center font-bold underline">Back to Juice Box Studios</a>
         <h1 className="font-title mt-8 text-4xl text-ink sm:text-5xl">Privacy</h1>
         <p className="mt-2 text-base text-ink/70">Last updated December 27, 2026</p>
 

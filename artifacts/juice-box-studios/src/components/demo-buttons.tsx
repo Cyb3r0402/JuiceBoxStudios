@@ -4,7 +4,7 @@ import { track } from "@vercel/analytics";
 import type { Demo } from "@/lib/demo";
 import { fileDetails } from "@/lib/file-details";
 
-const button = "inline-flex min-h-14 items-center justify-center rounded-full bg-ember px-6 text-center text-lg font-bold text-ink transition-transform hover:scale-[1.03] active:scale-[0.98] sm:px-8";
+const button = "inline-flex min-h-14 items-center justify-center rounded-full bg-ember px-5 text-center max-[359px]:text-base text-lg font-bold text-ink transition-transform hover:scale-[1.03] active:scale-[0.98] sm:px-8";
 
 /** One download for each system with a published demo. Until there is one, it leads to the email signup. */
 export default function DemoButtons({ demos, details = false }: { demos: Demo[]; details?: boolean }) {
