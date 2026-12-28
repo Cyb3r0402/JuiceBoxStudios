@@ -22,11 +22,11 @@ export default function PlanetHero({ children }: { children: ReactNode }) {
     <section className="relative isolate flex min-h-[max(100svh,44rem)] flex-col justify-end overflow-hidden bg-ink text-white">
       {seen.map((index) => (
         <div key={planets[index].slug} aria-hidden={index !== current} className={`absolute inset-0 -z-20 transition-opacity duration-700 ${index === current ? "opacity-100" : "opacity-0"}`}>
-          <GamePicture name={planets[index].slug} alt={planets[index].alt} eager className="hero-drift size-full object-cover" />
+          <GamePicture name={planets[index].slug} alt={planets[index].alt} eager className="hero-drift size-full object-cover max-sm:object-[62%]" />
         </div>
       ))}
       <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/30 via-40% to-transparent to-70%" />
-      <div className="absolute inset-0 -z-10 bg-linear-to-r from-ink/60 to-transparent to-65%" />
+      <div className="absolute inset-0 -z-10 bg-linear-to-r from-ink/50 to-transparent to-60%" />
 
       <div className="mx-auto w-full max-w-7xl px-5 pb-6 pt-32 sm:px-8 sm:pb-10">
         {children}

@@ -57,10 +57,12 @@ export default function Home({ demos, games }: { demos: Demo[]; games: Game[] })
             Every planet is 60 miles across, with towns to visit, camps to raid and wardens to beat. Go on foot, on a horse, or behind the wheel.
           </p>
           <div className="grid gap-4 sm:gap-5 lg:grid-cols-3">
-            <PictureCard name="city" alt="The player and townspeople in a sunny square between glass towers and palm trees" title="Cities with people in them" text="Townspeople have jobs, opinions and somewhere to be. Stop one and say hello." className="lg:col-span-2" />
+            <PictureCard name="city" alt="The player talks to someone on a city sidewalk while another person walks by" title="Cities with people in them" text="Townspeople have jobs, opinions and somewhere to be. Stop one and say hello." className="lg:col-span-2" />
             <SpellMixer />
-            <PictureCard name="fight" alt="A knight faces a warden twice their size, between white columns" title="Fights with weight" text="Dodge, block, and read the swing before it lands." />
-            <PictureCard name="number" alt="The player looks over a town among turquoise hills and purple mountains" title="Any number is a planet" text="Type one in and the game makes that world. This is planet 77. Give a friend the same number and they get the same place." className="lg:col-span-2" />
+            <PictureCard name="fight" alt="A knight faces a warden twice their size, between white columns" title="Fights with weight" text="Dodge, block, and read the swing before it lands." fullGame />
+            <PictureCard name="number" alt="The player looks over a town among turquoise hills and purple mountains" title="Any number is a planet" text="Type one in and the game makes that world. This is planet 77. Give a friend the same number and they get the same place." className="lg:col-span-2" fullGame />
+            <PictureCard name="character" alt="The character menu, with choices for body, face, outfit, hair, beard and colors" title="Make someone who looks like you" text="Pick a body, a face, hair, clothes and colors, then change your mind whenever you like." className="lg:col-span-2" />
+            <PictureCard name="drive" alt="A red car on a city street with glass towers and a snowy peak ahead" title="Take the wheel" text="Cars, hovercars and horses all get you there." />
           </div>
         </section>
 
@@ -77,7 +79,7 @@ export default function Home({ demos, games }: { demos: Demo[]; games: Game[] })
               )}
               {ITCH_URL && <a href={ITCH_URL} target="_blank" rel="noreferrer" className="mt-5 inline-block text-lg font-bold underline underline-offset-4">Get the full game on itch.io</a>}
             </div>
-            <GamePicture name="demo" alt="Solara's city, seen from above the beach" sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-video size-full object-cover" />
+            <GamePicture name="demo" alt="Solara's city and its long beach under green mountains, seen from above" sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-video size-full object-cover" />
           </div>
         </section>
 
@@ -108,13 +110,14 @@ export default function Home({ demos, games }: { demos: Demo[]; games: Game[] })
   );
 }
 
-function PictureCard({ name, alt, title, text, className = "" }: { name: string; alt: string; title: string; text: string; className?: string }) {
+function PictureCard({ name, alt, title, text, className = "", fullGame = false }: { name: string; alt: string; title: string; text: string; className?: string; fullGame?: boolean }) {
   return (
     <article className={`group relative isolate flex min-h-96 flex-col justify-end overflow-hidden rounded-[2rem] bg-ink p-6 text-white sm:min-h-[30rem] sm:p-8 ${className}`}>
       <GamePicture name={name} alt={alt} sizes="(min-width: 1024px) 66vw, 100vw" className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
-      <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink/90 via-ink/20 via-50% to-transparent" />
+      <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/60 via-35% to-transparent to-70%" />
       <h3 className="font-title text-2xl sm:text-3xl">{title}</h3>
       <p className="mt-2 max-w-md text-lg text-white/90">{text}</p>
+      {fullGame && <p className="mt-1 text-sm font-semibold text-sun">In the full game</p>}
     </article>
   );
 }
