@@ -38,7 +38,7 @@
 
   /* The studio pages */
   --color-ink: #07173a;
-  --color-sun: #ffc93c;
+  --color-sun: #f2c57c;
   --color-ember: #ff6b3d;
 
   --radius-sm: calc(var(--radius) - 4px);
