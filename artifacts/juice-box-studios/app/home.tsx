@@ -73,9 +73,9 @@ export default function Home({ demos, games }: { demos: Demo[]; games: Game[] })
               </p>
               <div className="mt-7"><DemoButtons demos={demos} details /></div>
               {demos.length > 0 && (
-                <p className="mt-5 max-w-prose">This is an early version and it isn&apos;t signed yet, so Windows or your Mac may warn you the first time you open it.</p>
+                <p className="mt-5 max-w-prose">This is an early version from a small studio, so your computer or phone may warn you before you open it.</p>
               )}
-              {ITCH_URL && <a href={ITCH_URL} target="_blank" rel="noreferrer" className="mt-5 inline-block text-lg font-bold underline underline-offset-4">Also on itch.io</a>}
+              {ITCH_URL && <a href={ITCH_URL} target="_blank" rel="noreferrer" className="mt-5 inline-block text-lg font-bold underline underline-offset-4">Get the full game on itch.io</a>}
             </div>
             <GamePicture name="demo" alt="Solara's city, seen from above the beach" sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-video size-full object-cover" />
           </div>
