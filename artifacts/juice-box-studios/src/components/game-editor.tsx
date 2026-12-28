@@ -10,7 +10,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
-const emptyGame: Omit<Game, "id"> = { title: "", status: "Now Forging", description: "", image: "", videoUrl: "", gameUrl: "", accent: "primary", cta: "Play now" };
+const emptyGame: Omit<Game, "id"> = { title: "", status: "In development", description: "", image: "", videoUrl: "", gameUrl: "", accent: "primary", cta: "Play now" };
 const field = "flex flex-col gap-2 text-sm font-bold";
 
 async function send(url: string, init: RequestInit) {
@@ -96,12 +96,12 @@ export default function GameEditor({ children }: { children?: ReactNode }) {
   }
 
   return (
-    <main className="min-h-screen bg-background px-6 py-12 text-foreground">
+    <main className="studio min-h-screen bg-background px-6 py-12 text-foreground">
       <div className="mx-auto flex max-w-4xl flex-col gap-8">
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <a href="/" className="text-sm font-bold uppercase tracking-widest text-primary">Juice Box Studios</a>
-            <h1 className="cinzel mt-2 text-3xl font-black">Game editor</h1>
+            <a href="/" className="inline-flex min-h-11 items-center font-bold text-sun">Juice Box Studios</a>
+            <h1 className="font-title text-3xl">Game editor</h1>
           </div>
           <div className="flex flex-wrap gap-2">
             <Button onClick={() => edit(null)} disabled={busy || !games}><Plus /> Add game</Button>
@@ -119,10 +119,10 @@ export default function GameEditor({ children }: { children?: ReactNode }) {
 
         <ul className="flex flex-col gap-4">
           {games?.map((game) => (
-            <li key={game.id} className="flex flex-wrap items-center gap-5 border border-white/10 bg-card/40 p-4">
-              {game.image ? <img src={game.image} alt="" className="aspect-video w-40 border border-white/10 object-cover" /> : <div className="flex aspect-video w-40 items-center justify-center border border-dashed border-white/20 text-xs text-muted-foreground">No artwork</div>}
+            <li key={game.id} className="flex flex-wrap items-center gap-5 rounded-3xl bg-card p-4 sm:p-5">
+              {game.image ? <img src={game.image} alt="" className="aspect-video w-40 rounded-xl object-cover" /> : <div className="flex aspect-video w-40 items-center justify-center rounded-xl border border-dashed border-white/20 text-xs text-muted-foreground">No artwork</div>}
               <div className="min-w-0 flex-1 basis-48">
-                <h2 className="cinzel text-xl font-bold">{game.title}</h2>
+                <h2 className="font-title text-lg">{game.title}</h2>
                 <p className="text-sm text-muted-foreground">{game.status}</p>
               </div>
               <div className="flex gap-2">
@@ -135,9 +135,9 @@ export default function GameEditor({ children }: { children?: ReactNode }) {
       </div>
 
       <Dialog open={!!draft} onOpenChange={(open) => !open && !busy && setDraft(null)}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
+        <DialogContent className="studio max-h-[90vh] overflow-y-auto sm:max-w-2xl">
           <DialogHeader>
-            <DialogTitle className="cinzel text-2xl">{isNew ? "Add game" : "Edit game"}</DialogTitle>
+            <DialogTitle className="font-title text-xl">{isNew ? "Add game" : "Edit game"}</DialogTitle>
             <DialogDescription>Saving publishes the change to the site right away.</DialogDescription>
           </DialogHeader>
           {draft && (

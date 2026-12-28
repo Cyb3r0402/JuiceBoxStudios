@@ -12,19 +12,18 @@ export default function AgeSlider() {
   const [age, setAge] = useState(start);
 
   return (
-    <div className="relative overflow-hidden rounded-[2rem] bg-ink text-white">
-      <div className="relative aspect-[4/5] sm:aspect-[16/9]">
+    <div className="overflow-hidden rounded-[2rem] bg-ink text-white">
+      <div className="relative aspect-square sm:aspect-[16/9] lg:aspect-[2/1]">
         {ages.map((item, index) => (
           <div key={item.name} aria-hidden={index !== age} className={`absolute inset-0 transition-opacity duration-300 ${index <= age ? "opacity-100" : "opacity-0"}`}>
-            <GamePicture name={`age-${index}`} alt={`The town in the ${item.name}`} sizes="(min-width: 1280px) 1216px, 100vw" className="size-full object-cover" />
+            <GamePicture name={`age-${index}`} alt={`The town in the ${item.name}`} sizes="(min-width: 1280px) 1216px, (min-width: 640px) 100vw, 178vw" className="size-full object-cover" />
           </div>
         ))}
-        <div className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-ink to-transparent" />
       </div>
 
-      <div className="absolute inset-x-0 bottom-0 p-5 sm:p-10">
-        <p className="font-title text-3xl sm:text-5xl">{ages[age].name}</p>
-        <p className="mt-2 text-lg text-white/85">{ages[age].text}</p>
+      <div className="p-6 sm:px-10 sm:py-8">
+        <p className="font-title text-2xl sm:text-4xl">{ages[age].name}</p>
+        <p className="mt-2 min-h-14 text-lg text-white/85 sm:min-h-7">{ages[age].text}</p>
         <input
           type="range"
           min={0}
@@ -34,7 +33,7 @@ export default function AgeSlider() {
           onChange={(event) => setAge(Number(event.target.value))}
           aria-label="Age of the town"
           aria-valuetext={ages[age].name}
-          className="age-range mt-5 w-full"
+          className="age-range mt-3 w-full"
         />
         <div aria-hidden="true" className="mt-1 flex justify-between text-sm font-semibold text-white/85">
           <span>Campfire</span>

@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { signIn } from "@/lib/auth-client";
 
-const input = "h-11 border border-white/15 bg-background px-3 font-normal";
+const input = "h-12 rounded-xl border border-input bg-background px-4 text-base font-normal";
 
 export default function SetupForm() {
   const router = useRouter();
@@ -39,7 +39,7 @@ export default function SetupForm() {
       <label className="flex flex-col gap-2 text-sm font-bold">New password<input name="password" type="password" minLength={12} maxLength={128} required autoComplete="new-password" className={input} /></label>
       <label className="flex flex-col gap-2 text-sm font-bold">New password again<input name="confirm" type="password" required autoComplete="new-password" className={input} /></label>
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-      <button disabled={busy} className="h-12 bg-primary font-bold uppercase tracking-widest text-primary-foreground disabled:opacity-60">{busy ? "Setting up..." : "Save password"}</button>
+      <button disabled={busy} className="min-h-12 rounded-full bg-primary text-lg font-bold text-primary-foreground disabled:opacity-60">{busy ? "Setting up..." : "Save password"}</button>
     </form>
   );
 }

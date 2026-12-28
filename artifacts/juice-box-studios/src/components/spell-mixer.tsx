@@ -12,7 +12,7 @@ export default function SpellMixer() {
   return (
     <div className="flex h-full flex-col rounded-[2rem] p-6 text-ink transition-colors duration-500 sm:p-8" style={{ backgroundColor: color }}>
       <h3 className="font-title text-2xl">Mix your own magic</h3>
-      <p aria-live="polite" className="my-8 min-h-36 sm:min-h-32">
+      <p aria-live="polite" className="my-6 min-h-24 lg:min-h-40">
         <span className="font-title block text-4xl leading-tight sm:text-5xl">{spellElements[element].name} {spellForms[form].name}</span>
         <span className="mt-3 block text-lg font-medium">{spellForms[form].text} {spellElements[element].text}</span>
       </p>
@@ -26,9 +26,9 @@ export default function SpellMixer() {
 
 function Choices({ label, options, chosen, onChoose }: { label: string; options: { name: string }[]; chosen: number; onChoose: (index: number) => void }) {
   return (
-    <div role="group" aria-label={label} className="flex flex-wrap gap-2">
+    <div role="group" aria-label={label} className="flex flex-wrap gap-1.5 sm:max-w-md">
       {options.map((option, index) => (
-        <button key={option.name} type="button" aria-pressed={index === chosen} onClick={() => onChoose(index)} className={`min-h-11 rounded-full px-4 font-bold transition-colors ${index === chosen ? "bg-ink text-white" : "bg-white/45 hover:bg-white/75"}`}>
+        <button key={option.name} type="button" aria-pressed={index === chosen} onClick={() => onChoose(index)} className={`min-h-11 flex-auto rounded-full px-2 font-bold transition-colors ${index === chosen ? "bg-ink text-white" : "bg-white/45 hover:bg-white/75"}`}>
           {option.name}
         </button>
       ))}
